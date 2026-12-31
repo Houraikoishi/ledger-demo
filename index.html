@@ -98,7 +98,7 @@
       <div class="dialog-head"><div><p class="eyebrow">账户设置</p><h2 id="account-dialog-title">新增账户</h2></div><button type="button" class="dialog-close" data-account-action="close" aria-label="关闭">×</button></div>
       <input type="hidden" id="account-id" />
       <label for="account-name">账户名称</label><input id="account-name" name="account-name" type="text" maxlength="24" placeholder="例如：支付宝" required />
-      <label for="account-opening">期初金额</label><div class="money-input"><span>¥</span><input id="account-opening" name="account-opening" type="number" inputmode="decimal" step="0.01" placeholder="0.00" required /></div>
+       <label for="account-opening">当前余额</label><div class="money-input"><span>¥</span><input id="account-opening" name="account-opening" type="number" inputmode="decimal" step="0.01" placeholder="0.00" required /></div>
       <label for="account-type">账户类型</label><select id="account-type" name="account-type"><option value="支付账户">支付账户</option><option value="银行卡">银行卡</option><option value="现金">现金</option><option value="其他">其他</option></select>
       <p class="form-status" data-account-form-status aria-live="polite"></p>
       <div class="dialog-actions"><button type="button" class="danger-button dialog-delete" data-account-action="delete">删除账户</button><div><button type="button" class="secondary-button" data-account-action="close">取消</button><button type="submit" class="primary-btn">保存账户</button></div></div>
