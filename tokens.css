@@ -1,0 +1,25 @@
+:root {
+  --blue-950: #243a59;
+  --blue-900: #385d91;
+  --blue-800: #527fbf;
+  --blue-700: #6f9fe8;
+  --blue-600: #87b2ef;
+  --blue-100: #e8f2ff;
+  --blue-50: #f3f8ff;
+  --ink: #24344d;
+  --muted: #61738d;
+  --line: #dce7f3;
+  --surface: #ffffff;
+  --bg: #f7fafc;
+  --green: #1d7058;
+  --green-soft: #eaf8f2;
+  --orange: #a65437;
+  --orange-soft: #fff3ed;
+  --danger: #b96558;
+  --danger-soft: #fff2ef;
+  --focus: 0 0 0 3px rgba(111,159,232,.22);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}

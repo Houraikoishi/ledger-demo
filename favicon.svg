@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tsukimi">
+  <rect width="64" height="64" rx="16" fill="#eaf3ff"/>
+  <rect x="13" y="18" width="38" height="29" rx="8" fill="#3b7dd8"/>
+  <path d="M14 26h36" fill="none" stroke="#eaf3ff" stroke-width="3"/>
+  <path d="M39 36h6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M17 18v-2c0-3 2-5 5-5h18c3 0 5 2 5 5v2" fill="none" stroke="#3b7dd8" stroke-width="3" stroke-linecap="round"/>
+</svg>

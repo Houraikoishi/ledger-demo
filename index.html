@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1769e0" />
+  <meta name="dsh-design" content="web 1440x960" />
+  <title>Tsukimi记账</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <div class="brand"><div class="brand-mark" data-icon="wallet"></div><div class="brand-name">Tsukimi<small>YOUR DAILY LEDGER</small></div></div>
+      <nav class="nav">
+        <button class="active" data-view="overview"><span data-icon="home"></span><span>总览</span></button>
+        <button data-view="stats"><span data-icon="chart"></span><span>统计</span></button>
+        <button data-view="accounts"><span data-icon="wallet"></span><span>账户</span></button>
+        <button data-view="settings"><span data-icon="settings"></span><span>设置</span></button>
+      </nav>
+      <div class="sidebar-note"><strong>本地账本</strong><span>数据只保存在当前浏览器</span></div>
+    </aside>
+
+    <main id="main-content" class="main" tabindex="-1">
+      <header class="topbar">
+        <div><p class="eyebrow" data-period>今天</p><h1 data-page-title>今天，也把每一笔记清楚。</h1></div>
+        <div class="top-actions"><button class="icon-btn" id="month-picker-button" type="button" aria-label="选择统计月份" title="选择统计月份"><span data-icon="calendar"></span></button><input id="month-picker" class="month-picker-hitbox" type="month" aria-label="选择统计月份" /><button class="avatar" id="profile-button" type="button" aria-label="打开本地账本菜单" aria-expanded="false">你</button><div id="profile-menu" class="profile-menu" hidden><strong>Tsukimi 本地账本</strong><span>数据保存在当前浏览器</span><button type="button" data-profile-action="settings">打开设置</button><button type="button" id="profile-export">导出 JSON 备份</button></div></div>
+      </header>
+
+      <section class="view-panel active" data-view-panel="overview">
+        <div class="overview-grid">
+          <div class="overview-main">
+            <section class="hero-card">
+              <div class="hero-top"><div class="hero-kicker"><span data-icon="wallet"></span> 本月账本</div><div class="month-pill" data-current-month>本月</div></div>
+              <div class="hero-balance"><span>本月支出</span><strong data-total><em>¥</em>0.00</strong></div>
+              <div class="hero-footer">
+                <div class="hero-stat"><span data-icon="arrowUp"></span><div><small>月收入</small><b data-income>+ ¥0.00</b></div></div>
+                <div class="hero-stat hero-stat-balance"><span data-icon="transfer"></span><div><small>月结余</small><b data-month-balance>¥0.00</b></div></div>
+                <div class="hero-stat hero-records"><div><small>本月记录</small><b data-record-count>0 笔</b></div><div class="hero-spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+              </div>
+            </section>
+
+            <section class="surface entry-card">
+              <div class="section-heading"><div><p class="eyebrow">QUICK ENTRY</p><h2>记一笔</h2><p>写下账户、场景和金额，确认后才会保存。</p></div></div>
+               <div class="entry-input"><input id="entry-input" placeholder="例如：支付宝午饭 35 元" aria-label="输入记账内容" /><button id="parse-btn" class="primary-btn"><span data-icon="plus"></span>识别记账</button><button id="manual-entry-btn" type="button" class="secondary-button">手动填写</button></div>
+              <div class="quick-examples"><button class="example-chip" data-example="支付宝午饭 35 元">支付宝午饭 35 元</button><button class="example-chip" data-example="微信打车 18 元">微信打车 18 元</button><button class="example-chip" data-example="支付宝工资 6000 元">支付宝工资 6000 元</button></div>
+              <div class="parse-result" aria-live="polite">
+                <div class="result-head"><div class="result-label"><span data-icon="check"></span>识别完成，确认后入账</div><button class="result-edit">修改原文</button></div>
+                 <div class="result-grid"><div class="result-field"><span>账户</span><b data-result-account>支付宝</b></div><div class="result-field"><span>类型</span><b data-result-type>支出</b></div><div class="result-field"><span>分类</span><b data-result-category>餐饮</b></div><div class="result-field"><span>金额</span><b data-result-amount>¥35.00</b></div><div class="result-field"><span>日期</span><b data-result-date>今天</b></div></div>
+                <div class="result-field result-note"><span>备注</span><b data-result-note>午饭</b></div>
+                <button class="confirm-btn">确认记账</button>
+              </div>
+            </section>
+
+            <section class="surface activity-card">
+              <div class="section-heading"><div><p class="eyebrow">LEDGER</p><h2>最近记录</h2><p>按时间倒序显示已保存的账目。</p></div><button class="text-button" data-view-link="stats">看统计</button></div>
+              <div class="ledger-filters"><label class="filter-search"><span data-icon="search"></span><input id="ledger-search" type="search" placeholder="搜索备注、账户或分类" aria-label="搜索账目" /></label><select id="ledger-type-filter" aria-label="筛选收支类型"><option value="all">全部类型</option><option value="expense">支出</option><option value="income">收入</option><option value="transfer">转账</option><option value="adjustment">余额调整</option></select><select id="ledger-month-filter" aria-label="筛选月份"></select></div>
+              <div class="ledger-month-actions"><button type="button" class="secondary-button month-shift" data-month-shift="-1">上个月</button><button type="button" class="secondary-button month-shift" data-month-shift="1">下个月</button><button type="button" class="text-button month-all-button" id="ledger-all-months">查看全部月份</button><span class="month-filter-status" data-month-filter-status>当前月份</span></div>
+              <div class="activity-list"></div><div class="empty"><strong>还没有账目</strong><span>先记一笔，或者到“账户”导入 XLSX。</span></div>
+            </section>
+          </div>
+
+          <aside class="overview-rail" aria-label="账本摘要">
+            <section class="surface accounts-card"><div class="section-heading"><div><h2>账户余额</h2><p>按期初金额和交易计算</p></div><button class="text-button" data-view-link="accounts">管理账户</button></div><div class="accounts" data-accounts data-account-list="compact"></div></section>
+            <section class="surface trend-card"><div class="section-heading"><div><h2>本月趋势</h2><p>支出变化概览</p></div><span class="text-label" data-current-month>12 月</span></div><div class="trend" data-trend></div></section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view-panel" data-view-panel="stats">
+        <div class="panel-intro"><span class="eyebrow">MONTHLY REVIEW</span><h2>这个月的钱，花在哪里？</h2><p>根据当前浏览器里保存的账目汇总。</p></div>
+        <div class="stats-layout"><section class="surface stat-overview"><div class="stat-number" data-stat-expense>¥0.00</div><span>本月支出</span><div class="stat-number income" data-stat-income>¥0.00</div><span>本月收入</span><div class="budget-block"><div class="budget-heading"><strong>月支出预算</strong><label for="budget-amount">¥</label><input id="budget-amount" type="number" min="0" step="100" aria-label="设置本月支出预算" /></div><div class="budget-track"><i data-budget-progress></i></div><small data-budget-caption>设置预算，查看本月使用进度</small></div></section><section class="surface category-breakdown"><div class="section-heading"><div><h2>分类支出</h2><p>从高到低排列</p></div><span class="text-label" data-current-month>本月</span></div><div data-category-list class="category-list"></div></section></div>
+      </section>
+
+      <section class="view-panel" data-view-panel="accounts">
+        <div class="panel-intro"><span class="eyebrow">ACCOUNTS</span><h2>把账目放回你的账户里</h2><p>导入咔皮记账导出的 XLSX，数据只在本地处理，不会上传。</p></div>
+        <section class="surface account-summary-panel"><div><p class="eyebrow">ACCOUNT BALANCE</p><h2>账户总余额</h2><p>所有账户当前合计，包含期初金额、收入、支出、转账和余额调整。</p></div><strong class="account-summary-value" data-account-total>¥0.00</strong></section>
+         <section class="surface accounts-full"><div class="section-heading"><div><h2>账户余额</h2><p>期初金额会和收入、支出一起计算当前余额。</p></div><div class="account-page-actions"><label class="compact-import-button"><input id="xlsx-input" type="file" accept=".xlsx,.xls" /><span data-icon="upload"></span>导入 XLSX</label><button class="secondary-button" data-transfer-action="new">账户转账</button><button class="primary-btn account-add-button" data-account-action="new"><span data-icon="plus"></span>新增账户</button></div></div><p class="import-status" data-import-status hidden>选择本地 XLSX 文件后开始解析，数据不会上传。</p><div class="import-preview" data-import-preview hidden><p data-import-preview-text></p><div><button class="secondary-button" type="button" id="cancel-import">取消</button><button class="primary-btn" type="button" id="confirm-import">确认追加</button></div></div><div class="accounts" data-accounts data-account-list="full"></div></section>
+      </section>
+
+      <section class="view-panel" data-view-panel="settings">
+        <div class="panel-intro"><span class="eyebrow">SETTINGS</span><h2>只为你保留必要信息</h2><p>当前版本是纯网页本地账本，不需要账号和服务器。</p></div>
+        <section class="surface settings-list"><div class="setting-row"><div><strong>本地保存</strong><span>新增、删除、导入后的账目会保存在当前浏览器。</span></div><span class="status-dot">已开启</span></div><div class="setting-row"><div><strong>数据备份</strong><span>导出或恢复账目、账户和分类的 JSON 备份。</span></div><div class="backup-actions"><button class="secondary-button" id="export-json">导出备份</button><label class="secondary-button import-json-button">导入备份<input id="import-json" type="file" accept="application/json,.json" /></label></div></div><div class="setting-row category-setting"><div><strong>分类管理</strong><span>维护自然语言记账会使用的收入和支出分类。</span></div><button class="text-button" data-view-link="category-manager">管理分类</button></div><div class="setting-row danger-row"><div><strong>清空本地账本</strong><span>删除当前浏览器保存的账目，不能撤销。</span></div><button class="danger-button" id="clear-data">清空数据</button></div></section>
+        <section class="surface category-manager" data-category-manager><div class="section-heading"><div><h2>分类列表</h2><p>新增或删除自定义分类。</p></div><button class="primary-btn" data-category-action="new"><span data-icon="plus"></span>新增分类</button></div><div class="category-manage-list"></div></section>
+      </section>
+    </main>
+  </div>
+  <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-dialog-title">
+    <form method="dialog" id="account-form" class="account-form">
+      <div class="dialog-head"><div><p class="eyebrow">账户设置</p><h2 id="account-dialog-title">新增账户</h2></div><button type="button" class="dialog-close" data-account-action="close" aria-label="关闭">×</button></div>
+      <input type="hidden" id="account-id" />
+      <label for="account-name">账户名称</label><input id="account-name" name="account-name" type="text" maxlength="24" placeholder="例如：支付宝" required />
+      <label for="account-opening">期初金额</label><div class="money-input"><span>¥</span><input id="account-opening" name="account-opening" type="number" inputmode="decimal" step="0.01" placeholder="0.00" required /></div>
+      <label for="account-type">账户类型</label><select id="account-type" name="account-type"><option value="支付账户">支付账户</option><option value="银行卡">银行卡</option><option value="现金">现金</option><option value="其他">其他</option></select>
+      <p class="form-status" data-account-form-status aria-live="polite"></p>
+      <div class="dialog-actions"><button type="button" class="danger-button dialog-delete" data-account-action="delete">删除账户</button><div><button type="button" class="secondary-button" data-account-action="close">取消</button><button type="submit" class="primary-btn">保存账户</button></div></div>
+    </form>
+  </dialog>
+  <dialog id="transaction-dialog" class="account-dialog" aria-labelledby="transaction-dialog-title">
+    <form method="dialog" id="transaction-form" class="account-form">
+       <div class="dialog-head"><div><p class="eyebrow" id="transaction-dialog-kicker">账目编辑</p><h2 id="transaction-dialog-title">编辑账目</h2></div><button type="button" class="dialog-close" data-transaction-action="close" aria-label="关闭">×</button></div>
+      <input type="hidden" id="transaction-id" />
+      <label for="transaction-type">收支类型</label><select id="transaction-type"><option value="expense">支出</option><option value="income">收入</option><option value="transfer">转账</option><option value="adjustment">余额调整</option></select>
+      <label for="transaction-amount">金额</label><div class="money-input"><span>¥</span><input id="transaction-amount" type="number" inputmode="decimal" step="0.01" min="0.01" required /></div>
+      <label for="transaction-date">记账时间</label><input id="transaction-date" type="datetime-local" required />
+      <label for="transaction-account">账户</label><select id="transaction-account"></select>
+      <label for="transaction-category">分类</label><select id="transaction-category"></select>
+      <label for="transaction-subcategory">二级分类</label><select id="transaction-subcategory"></select>
+      <div class="transaction-transfer-fields" hidden><label for="transaction-from">转出账户</label><select id="transaction-from"></select><label for="transaction-to">转入账户</label><select id="transaction-to"></select></div>
+      <div class="transaction-adjustment-fields" hidden><label for="transaction-adjustment-direction">余额方向</label><select id="transaction-adjustment-direction"><option value="in">增加余额</option><option value="out">减少余额</option></select></div>
+      <label for="transaction-note">备注</label><input id="transaction-note" type="text" maxlength="80" required />
+      <p class="form-status" data-transaction-form-status aria-live="polite"></p>
+       <div class="dialog-actions"><button type="button" class="danger-button" data-transaction-action="delete">删除账目</button><div><button type="button" class="secondary-button" data-transaction-action="close">取消</button><button type="submit" class="primary-btn" id="transaction-submit">保存修改</button></div></div>
+    </form>
+  </dialog>
+  <dialog id="category-dialog" class="account-dialog" aria-labelledby="category-dialog-title">
+    <form method="dialog" id="category-form" class="account-form">
+      <div class="dialog-head"><div><p class="eyebrow">分类管理</p><h2 id="category-dialog-title">新增分类</h2></div><button type="button" class="dialog-close" data-category-action="close" aria-label="关闭">×</button></div>
+      <input type="hidden" id="category-id" />
+      <label for="category-name">一级分类</label><input id="category-name" type="text" maxlength="20" required />
+      <label for="category-type">分类类型</label><select id="category-type"><option value="expense">支出</option><option value="income">收入</option><option value="both">收入与支出</option></select>
+      <label for="category-subcategories">二级分类</label><input id="category-subcategories" type="text" placeholder="用逗号分隔，例如：午餐、晚餐" />
+      <label for="category-rules">识别关键词</label><textarea id="category-rules" rows="4" placeholder="每行一个；可写 关键词=二级分类，例如：晚饭=晚餐"></textarea>
+      <p class="form-status" data-category-form-status aria-live="polite"></p>
+      <div class="dialog-actions"><button type="button" class="danger-button" data-category-action="delete">删除分类</button><div><button type="button" class="secondary-button" data-category-action="close">取消</button><button type="submit" class="primary-btn">保存分类</button></div></div>
+    </form>
+  </dialog>
+  <dialog id="transfer-dialog" class="account-dialog" aria-labelledby="transfer-dialog-title">
+    <form method="dialog" id="transfer-form" class="account-form">
+      <div class="dialog-head"><div><p class="eyebrow">账户流水</p><h2 id="transfer-dialog-title">账户转账</h2></div><button type="button" class="dialog-close" data-transfer-action="close" aria-label="关闭">×</button></div>
+      <label for="transfer-from">转出账户</label><select id="transfer-from" required></select>
+      <label for="transfer-to">转入账户</label><select id="transfer-to" required></select>
+      <label for="transfer-amount">转账金额</label><div class="money-input"><span>¥</span><input id="transfer-amount" type="number" inputmode="decimal" min="0.01" step="0.01" required /></div>
+      <label for="transfer-date">转账时间</label><input id="transfer-date" type="datetime-local" required />
+      <label for="transfer-note">备注</label><input id="transfer-note" type="text" maxlength="80" value="账户转账" required />
+      <p class="form-status" data-transfer-form-status aria-live="polite"></p>
+      <div class="dialog-actions"><span></span><div><button type="button" class="secondary-button" data-transfer-action="close">取消</button><button type="submit" class="primary-btn">确认转账</button></div></div>
+    </form>
+  </dialog>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+.agents/
+*.xlsx
+*.xls
+.DS_Store
