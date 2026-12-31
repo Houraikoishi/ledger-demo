@@ -149,8 +149,8 @@ function shiftSelectedMonth(delta) { const target = new Date(`${selectedMonth}-0
 function showAllMonths() { ledgerFilter.month = 'all'; const select = document.querySelector('#ledger-month-filter'); if (select) select.value = 'all'; renderActivity(); updateMonthFilterStatus(); }
 let monthDialogYear = Number(selectedMonth.slice(0, 4));
 function renderMonthDialog() { const yearNode = document.querySelector('#month-dialog-year'); const grid = document.querySelector('#month-grid'); if (!yearNode || !grid) return; yearNode.textContent = `${monthDialogYear}年`; grid.innerHTML = Array.from({ length: 12 }, (_, index) => { const month = index + 1; const key = `${monthDialogYear}-${String(month).padStart(2, '0')}`; return `<button type="button" class="month-option${key === selectedMonth ? ' active' : ''}" data-month-value="${key}">${month}月</button>`; }).join(''); }
-function openMonthDialog() { monthDialogYear = Number(selectedMonth.slice(0, 4)); renderMonthDialog(); const dialog = document.querySelector('#month-dialog'); if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); }
-function closeMonthDialog() { const dialog = document.querySelector('#month-dialog'); if (dialog.close) dialog.close(); else dialog.removeAttribute('open'); }
+function openMonthDialog() { monthDialogYear = Number(selectedMonth.slice(0, 4)); renderMonthDialog(); const dialog = document.querySelector('#month-dialog'); dialog.classList.add('is-open'); try { if (typeof dialog.showModal === 'function' && !dialog.open) dialog.showModal(); else dialog.setAttribute('open', ''); } catch { dialog.setAttribute('open', ''); } }
+function closeMonthDialog() { const dialog = document.querySelector('#month-dialog'); try { if (typeof dialog.close === 'function' && dialog.open) dialog.close(); } catch {} dialog.removeAttribute('open'); dialog.classList.remove('is-open'); }
 function selectMonthFromDialog(value) { updateSelectedMonth(value); closeMonthDialog(); }
 function toDateTimeInput(date) {
   const target = date instanceof Date ? date : new Date(date);
