@@ -2,8 +2,10 @@
   "name": "Tsukimi·自用记账",
   "short_name": "Tsukimi",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f5f8fc",
   "theme_color": "#3b7dd8",
-  "lang": "zh-CN"
+  "lang": "zh-CN",
+  "icons": [{ "src": "./apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
 }

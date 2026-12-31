@@ -147,6 +147,11 @@ function currentMonthTransactions() { return transactions.filter(isCurrentMonth)
 function updateSelectedMonth(value) { if (!/^\d{4}-\d{2}$/.test(value || '')) return; selectedMonth = value; localStorage.setItem(SELECTED_MONTH_KEY, selectedMonth); ledgerFilter.month = selectedMonth; renderAll(); }
 function shiftSelectedMonth(delta) { const target = new Date(`${selectedMonth}-01T00:00:00`); if (Number.isNaN(target.getTime())) return; target.setMonth(target.getMonth() + Number(delta || 0)); updateSelectedMonth(monthKey(target)); }
 function showAllMonths() { ledgerFilter.month = 'all'; const select = document.querySelector('#ledger-month-filter'); if (select) select.value = 'all'; renderActivity(); updateMonthFilterStatus(); }
+let monthDialogYear = Number(selectedMonth.slice(0, 4));
+function renderMonthDialog() { const yearNode = document.querySelector('#month-dialog-year'); const grid = document.querySelector('#month-grid'); if (!yearNode || !grid) return; yearNode.textContent = `${monthDialogYear}年`; grid.innerHTML = Array.from({ length: 12 }, (_, index) => { const month = index + 1; const key = `${monthDialogYear}-${String(month).padStart(2, '0')}`; return `<button type="button" class="month-option${key === selectedMonth ? ' active' : ''}" data-month-value="${key}">${month}月</button>`; }).join(''); }
+function openMonthDialog() { monthDialogYear = Number(selectedMonth.slice(0, 4)); renderMonthDialog(); const dialog = document.querySelector('#month-dialog'); if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); }
+function closeMonthDialog() { const dialog = document.querySelector('#month-dialog'); if (dialog.close) dialog.close(); else dialog.removeAttribute('open'); }
+function selectMonthFromDialog(value) { updateSelectedMonth(value); closeMonthDialog(); }
 function toDateTimeInput(date) {
   const target = date instanceof Date ? date : new Date(date);
   if (Number.isNaN(target.getTime())) return '';
@@ -563,8 +568,12 @@ function bindEvents() {
     document.querySelector('#ledger-month-filter').addEventListener('change', (event) => { if (event.target.value === 'all') { ledgerFilter.month = 'all'; renderActivity(); updateMonthFilterStatus(); } else updateSelectedMonth(event.target.value); });
    document.querySelectorAll('[data-month-shift]').forEach((button) => button.addEventListener('click', () => shiftSelectedMonth(button.dataset.monthShift)));
    document.querySelector('#ledger-all-months').addEventListener('click', showAllMonths);
-   document.querySelector('#month-picker-button').addEventListener('click', () => { const picker = document.querySelector('#month-picker'); picker.value = selectedMonth; if (picker.showPicker) picker.showPicker(); else picker.click(); });
-   document.querySelector('#month-picker').addEventListener('change', (event) => updateSelectedMonth(event.target.value));
+    document.querySelector('#month-picker-button').addEventListener('click', openMonthDialog);
+    document.querySelector('#month-picker').addEventListener('change', (event) => updateSelectedMonth(event.target.value));
+    document.querySelector('#month-dialog-close').addEventListener('click', closeMonthDialog);
+    document.querySelector('#month-prev-year').addEventListener('click', () => { monthDialogYear -= 1; renderMonthDialog(); });
+    document.querySelector('#month-next-year').addEventListener('click', () => { monthDialogYear += 1; renderMonthDialog(); });
+    document.querySelector('#month-grid').addEventListener('click', (event) => { const button = event.target.closest('[data-month-value]'); if (button) selectMonthFromDialog(button.dataset.monthValue); });
    const profileButton = document.querySelector('#profile-button'); const profileMenu = document.querySelector('#profile-menu');
    profileButton.addEventListener('click', () => { const open = profileMenu.hidden; profileMenu.hidden = !open; profileButton.setAttribute('aria-expanded', String(open)); });
    document.querySelectorAll('[data-profile-action="settings"]').forEach((button) => button.addEventListener('click', () => { profileMenu.hidden = true; profileButton.setAttribute('aria-expanded', 'false'); switchView('settings'); }));

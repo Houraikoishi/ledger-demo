@@ -4,10 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#1769e0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Tsukimi" />
   <meta name="dsh-design" content="web 1440x960" />
   <title>Tsukimi记账</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./app.css" />
 </head>
@@ -140,6 +144,11 @@
       <p class="form-status" data-transfer-form-status aria-live="polite"></p>
       <div class="dialog-actions"><span></span><div><button type="button" class="secondary-button" data-transfer-action="close">取消</button><button type="submit" class="primary-btn">确认转账</button></div></div>
     </form>
+  </dialog>
+  <dialog id="month-dialog" class="month-dialog" aria-labelledby="month-dialog-title">
+    <div class="dialog-head"><div><p class="eyebrow">MONTH SELECTOR</p><h2 id="month-dialog-title">选择月份</h2></div><button type="button" class="dialog-close" id="month-dialog-close" aria-label="关闭">×</button></div>
+    <div class="month-dialog-year"><button type="button" class="month-year-button" id="month-prev-year" aria-label="上一年">‹</button><strong id="month-dialog-year">2026年</strong><button type="button" class="month-year-button" id="month-next-year" aria-label="下一年">›</button></div>
+    <div class="month-grid" id="month-grid"></div>
   </dialog>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="./app.js"></script>
