@@ -104,6 +104,19 @@
       <div class="dialog-actions"><button type="button" class="danger-button dialog-delete" data-account-action="delete">删除账户</button><div><button type="button" class="secondary-button" data-account-action="close">取消</button><button type="submit" class="primary-btn">保存账户</button></div></div>
     </form>
   </dialog>
+  <dialog id="account-detail-dialog" class="account-dialog" aria-labelledby="account-detail-title">
+    <div class="dialog-head"><div><p class="eyebrow">ACCOUNT DETAIL</p><h2 id="account-detail-title">账户明细</h2></div><button type="button" class="dialog-close" id="account-detail-close" aria-label="关闭">×</button></div>
+    <div class="account-detail-summary"><strong data-account-detail-balance>¥0.00</strong><span>当前余额</span></div>
+    <div class="account-breakdown">
+      <div><span>期初金额</span><b data-account-detail-opening>¥0.00</b></div>
+      <div><span>收入</span><b data-account-detail-income>+ ¥0.00</b></div>
+      <div><span>支出</span><b data-account-detail-expense>- ¥0.00</b></div>
+      <div><span>转入</span><b data-account-detail-transfer-in>+ ¥0.00</b></div>
+      <div><span>转出</span><b data-account-detail-transfer-out>- ¥0.00</b></div>
+      <div><span>余额增加调整</span><b data-account-detail-adjustment-in>+ ¥0.00</b></div>
+      <div><span>余额减少调整</span><b data-account-detail-adjustment-out>- ¥0.00</b></div>
+    </div>
+  </dialog>
   <dialog id="transaction-dialog" class="account-dialog" aria-labelledby="transaction-dialog-title">
     <form method="dialog" id="transaction-form" class="account-form">
        <div class="dialog-head"><div><p class="eyebrow" id="transaction-dialog-kicker">账目编辑</p><h2 id="transaction-dialog-title">编辑账目</h2></div><button type="button" class="dialog-close" data-transaction-action="close" aria-label="关闭">×</button></div>

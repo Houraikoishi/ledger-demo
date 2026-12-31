@@ -216,10 +216,40 @@ function renderAccounts() {
   document.querySelectorAll('[data-account-total]').forEach((node) => { node.textContent = `¥${formatMoney(total)}`; });
   document.querySelectorAll('[data-accounts]').forEach((container) => {
     const full = container.dataset.accountList === 'full';
-    container.innerHTML = accounts.map((account) => `<div class="account-row" data-account-id="${account.id}"><div class="account-icon">${account.name.slice(0, 1)}</div><div class="account-meta"><strong>${account.name}</strong><small>${account.type} · 期初 ¥${formatMoney(account.openingBalance)}</small></div><div class="account-amount">¥${formatMoney(balances[account.name] || 0)}</div>${full ? `<button class="account-edit" data-account-action="edit" data-account-id="${account.id}">编辑</button>` : ''}</div>`).join('');
+    container.innerHTML = accounts.map((account) => `<div class="account-row" data-account-id="${account.id}"><div class="account-icon">${account.name.slice(0, 1)}</div><div class="account-meta"><strong>${account.name}</strong><small>${account.type} · 期初 ¥${formatMoney(account.openingBalance)}</small></div><div class="account-amount">¥${formatMoney(balances[account.name] || 0)}</div>${full ? `<div class="account-actions"><button class="account-detail" data-account-detail-id="${account.id}">明细</button><button class="account-edit" data-account-action="edit" data-account-id="${account.id}">编辑</button></div>` : ''}</div>`).join('');
   });
   document.querySelectorAll('[data-account-action="edit"]').forEach((button) => button.addEventListener('click', () => openAccountEditor(button.dataset.accountId)));
+  document.querySelectorAll('[data-account-detail-id]').forEach((button) => button.addEventListener('click', () => openAccountDetail(button.dataset.accountDetailId)));
 }
+function getAccountBreakdown(accountName) {
+  const account = accounts.find((item) => item.name === accountName);
+  const result = { opening: Number(account?.openingBalance) || 0, income: 0, expense: 0, transferIn: 0, transferOut: 0, adjustmentIn: 0, adjustmentOut: 0 };
+  transactions.forEach((item) => {
+    const amount = Number(item.amount) || 0;
+    if (item.type === 'transfer') { if (item.toAccount === accountName) result.transferIn += amount; if (item.fromAccount === accountName) result.transferOut += amount; return; }
+    if (item.type === 'adjustment') { if (item.account !== accountName) return; if (item.direction === 'in') result.adjustmentIn += amount; else result.adjustmentOut += amount; return; }
+    if (item.account !== accountName) return;
+    if (item.type === 'income') result.income += amount;
+    if (item.type === 'expense') result.expense += amount;
+  });
+  result.balance = result.opening + result.income - result.expense + result.transferIn - result.transferOut + result.adjustmentIn - result.adjustmentOut;
+  return result;
+}
+function openAccountDetail(accountId) {
+  const account = accounts.find((item) => String(item.id) === String(accountId)); if (!account) return;
+  const detail = getAccountBreakdown(account.name); const dialog = document.querySelector('#account-detail-dialog');
+  document.querySelector('#account-detail-title').textContent = `${account.name} · 余额明细`;
+  document.querySelector('[data-account-detail-balance]').textContent = `¥${formatMoney(detail.balance)}`;
+  document.querySelector('[data-account-detail-opening]').textContent = `¥${formatMoney(detail.opening)}`;
+  document.querySelector('[data-account-detail-income]').textContent = `+ ¥${formatMoney(detail.income)}`;
+  document.querySelector('[data-account-detail-expense]').textContent = `- ¥${formatMoney(detail.expense)}`;
+  document.querySelector('[data-account-detail-transfer-in]').textContent = `+ ¥${formatMoney(detail.transferIn)}`;
+  document.querySelector('[data-account-detail-transfer-out]').textContent = `- ¥${formatMoney(detail.transferOut)}`;
+  document.querySelector('[data-account-detail-adjustment-in]').textContent = `+ ¥${formatMoney(detail.adjustmentIn)}`;
+  document.querySelector('[data-account-detail-adjustment-out]').textContent = `- ¥${formatMoney(detail.adjustmentOut)}`;
+  if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+}
+function closeAccountDetail() { const dialog = document.querySelector('#account-detail-dialog'); if (dialog.close) dialog.close(); else dialog.removeAttribute('open'); }
 function renderSummary() {
   const monthTransactions = currentMonthTransactions();
   const included = monthTransactions.filter((item) => item.includeInTotals !== false);
@@ -586,7 +616,8 @@ function bindEvents() {
   document.querySelector('#account-form').addEventListener('submit', saveAccountFromForm);
   document.querySelectorAll('[data-account-action="new"]').forEach((button) => button.addEventListener('click', () => openAccountEditor()));
   document.querySelectorAll('[data-account-action="close"]').forEach((button) => button.addEventListener('click', closeAccountEditor));
-  document.querySelector('[data-account-action="delete"]').addEventListener('click', deleteAccountFromDialog);
+   document.querySelector('[data-account-action="delete"]').addEventListener('click', deleteAccountFromDialog);
+   document.querySelector('#account-detail-close').addEventListener('click', closeAccountDetail);
   document.querySelector('#transaction-form').addEventListener('submit', saveTransactionFromForm);
   document.querySelectorAll('[data-transaction-action="close"]').forEach((button) => button.addEventListener('click', closeTransactionEditor));
   document.querySelector('[data-transaction-action="delete"]').addEventListener('click', () => { const id = document.querySelector('#transaction-id').value; closeTransactionEditor(); deleteTransaction(id); });
